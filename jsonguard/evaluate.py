@@ -105,6 +105,8 @@ def make_generation(mode, model, tok, ids, task, guides):
         return generate(model, tok, ids, guide=guides[task["schema"]])
     if mode == "bounded":
         return generate(model, tok, ids, guide=guides[task["schema"] + ":bounded"])
+    if mode == "bounded+copy":
+        return generate(model, tok, ids, guide=guides[task["schema"] + ":bounded"], copy_from=task["text"])
     raise ValueError(mode)
 
 

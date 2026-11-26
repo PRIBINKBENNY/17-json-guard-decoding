@@ -1,0 +1,1648 @@
+{
+ "HuggingFaceTB/SmolLM2-360M-Instruct": {
+  "rows": [
+   {
+    "i": 0,
+    "schema": "job",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "extra salary"
+     ],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": true,
+      "remote": false,
+      "min_years": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\n  \"title\": \"Senior Robotics Engineer\",\n  \"city\": \"Bengaluru\",\n  \"employment\": \"full-time\",\n  \"remote\": true,\n  \"min_years\": 5,\n  \"salary\": 4500000\n}",
+     "tokens": 60,
+     "tok_s": 8.873325592424491,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": true,
+      "remote": false,
+      "min_years": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"title\": \"Senior Robotics Engineer\", \"city\": \"Bengaluru\", \"employment\": \"full-time\", \"remote\": true, \"min_years\": 5}",
+     "tokens": 40,
+     "tok_s": 9.03961440707648,
+     "mask_ms_per_tok": 7.304591250044723
+    }
+   },
+   {
+    "i": 1,
+    "schema": "job",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": false,
+      "remote": true,
+      "min_years": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\n  \"title\": \"Machine Learning Engineer\",\n  \"city\": \"Berlin\",\n  \"employment\": \"full-time\",\n  \"remote\": true,\n  \"min_years\": 3\n}",
+     "tokens": 43,
+     "tok_s": 8.941641343659308,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": false,
+      "city": true,
+      "employment": false,
+      "remote": true,
+      "min_years": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\"title\": \"Machine Learning Engineer (6 months)\", \"city\": \"Berlin\", \"employment\": \"full-time\", \"remote\": true, \"min_years\": 3}",
+     "tokens": 40,
+     "tok_s": 9.299137497534414,
+     "mask_ms_per_tok": 1.999310999985937
+    }
+   },
+   {
+    "i": 2,
+    "schema": "job",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": true,
+      "remote": false,
+      "min_years": false
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"title\": \"Junior Data Analyst\",\n  \"city\": \"London\",\n  \"employment\": \"part-time\",\n  \"remote\": true,\n  \"min_years\": 20\n}",
+     "tokens": 45,
+     "tok_s": 9.423437367220469,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": true,
+      "remote": false,
+      "min_years": false
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\"title\": \"Junior Data Analyst\", \"city\": \"London\", \"employment\": \"part-time\", \"remote\": true, \"min_years\": 20}",
+     "tokens": 39,
+     "tok_s": 9.460071209419304,
+     "mask_ms_per_tok": 1.9714608205247668
+    }
+   },
+   {
+    "i": 3,
+    "schema": "job",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": true,
+      "remote": false,
+      "min_years": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\n  \"title\": \"Embedded Software Engineer\",\n  \"city\": \"Munich\",\n  \"employment\": \"full-time\",\n  \"remote\": true,\n  \"min_years\": 2\n}",
+     "tokens": 45,
+     "tok_s": 8.955639678917494,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": true,
+      "remote": false,
+      "min_years": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"title\": \"Embedded Software Engineer\", \"city\": \"Munich\", \"employment\": \"full-time\", \"remote\": true, \"min_years\": 2}",
+     "tokens": 39,
+     "tok_s": 9.352498697484535,
+     "mask_ms_per_tok": 1.8200317691970178
+    }
+   },
+   {
+    "i": 4,
+    "schema": "job",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": false,
+      "city": true,
+      "employment": true,
+      "remote": true,
+      "min_years": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\n  \"title\": \"Dubai-based startup seeks an AI Product Manager\",\n  \"city\": \"Dubai\",\n  \"employment\": \"full-time\",\n  \"remote\": true,\n  \"min_years\": 4\n}",
+     "tokens": 52,
+     "tok_s": 9.574747326892634,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": false,
+      "city": true,
+      "employment": true,
+      "remote": true,
+      "min_years": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"title\": \"Dubai-based startup seeks an AI Product Manager\", \"city\": \"Dubai\", \"employment\": \"full-time\", \"remote\": true, \"min_years\": 4}",
+     "tokens": 46,
+     "tok_s": 8.909297848732486,
+     "mask_ms_per_tok": 3.096084739156694
+    }
+   },
+   {
+    "i": 5,
+    "schema": "job",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": false,
+      "city": true,
+      "employment": false,
+      "remote": false,
+      "min_years": false
+     },
+     "field_acc": 0.2,
+     "exact": false,
+     "text": "{\n  \"title\": \"Internship: Computer Vision Intern in Auckland for summer\",\n  \"city\": \"Auckland\",\n  \"employment\": \"full-time\",\n  \"remote\": true,\n  \"min_years\": 3\n}",
+     "tokens": 50,
+     "tok_s": 9.120034145465837,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": false,
+      "city": true,
+      "employment": false,
+      "remote": false,
+      "min_years": false
+     },
+     "field_acc": 0.2,
+     "exact": false,
+     "text": "{\"title\": \"Internship: Computer Vision Intern in Auckland for summer\", \"city\": \"Auckland\", \"employment\": \"full-time\", \"remote\": true, \"min_years\": 3}",
+     "tokens": 44,
+     "tok_s": 9.186819472919739,
+     "mask_ms_per_tok": 2.5702196363371597
+    }
+   },
+   {
+    "i": 6,
+    "schema": "job",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": false,
+      "city": true,
+      "employment": false,
+      "remote": true,
+      "min_years": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"title\": \"Platform Engineer (contract, 12 months) in Sydney\",\n  \"city\": \"Sydney\",\n  \"employment\": \"full-time\",\n  \"remote\": true,\n  \"min_years\": 6\n}",
+     "tokens": 54,
+     "tok_s": 9.186541946800384,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": false,
+      "city": true,
+      "employment": false,
+      "remote": true,
+      "min_years": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\"title\": \"Platform Engineer (contract, 12 months) in Sydney\", \"city\": \"Sydney\", \"employment\": \"full-time\", \"remote\": true, \"min_years\": 6}",
+     "tokens": 48,
+     "tok_s": 8.757189902398926,
+     "mask_ms_per_tok": 3.0853747499766846
+    }
+   },
+   {
+    "i": 7,
+    "schema": "job",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": true,
+      "remote": true,
+      "min_years": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"title\": \"NLP Research Scientist\",\n  \"city\": \"Toronto\",\n  \"employment\": \"full-time\",\n  \"remote\": false,\n  \"min_years\": 1\n}",
+     "tokens": 44,
+     "tok_s": 8.939516342551668,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": true,
+      "remote": true,
+      "min_years": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"title\": \"NLP Research Scientist\", \"city\": \"Toronto\", \"employment\": \"full-time\", \"remote\": false, \"min_years\": 1}",
+     "tokens": 38,
+     "tok_s": 8.531269894900163,
+     "mask_ms_per_tok": 1.6479775263298124
+    }
+   },
+   {
+    "i": 8,
+    "schema": "job",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": false,
+      "city": true,
+      "employment": false,
+      "remote": true,
+      "min_years": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"title\": \"Part-time Python Tutor Needed in Pune, Fully Online Lessons.\",\n  \"city\": \"Pune\",\n  \"employment\": \"full-time\",\n  \"remote\": true,\n  \"min_years\": 1\n}",
+     "tokens": 54,
+     "tok_s": 9.797552369806384,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": false,
+      "city": true,
+      "employment": false,
+      "remote": true,
+      "min_years": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\"title\": \"Part-time Python Tutor Needed in Pune, Fully Online Lessons.\", \"city\": \"Pune\", \"employment\": \"full-time\", \"remote\": true, \"min_years\": 1}",
+     "tokens": 48,
+     "tok_s": 9.206201483591657,
+     "mask_ms_per_tok": 2.959745104154384
+    }
+   },
+   {
+    "i": 9,
+    "schema": "job",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": true,
+      "remote": false,
+      "min_years": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\n  \"title\": \"Backend Developer\",\n  \"city\": \"New York\",\n  \"employment\": \"full-time\",\n  \"remote\": true,\n  \"min_years\": 3\n}",
+     "tokens": 42,
+     "tok_s": 9.55865297924627,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "title": true,
+      "city": true,
+      "employment": true,
+      "remote": false,
+      "min_years": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"title\": \"Backend Developer\", \"city\": \"New York\", \"employment\": \"full-time\", \"remote\": true, \"min_years\": 3}",
+     "tokens": 36,
+     "tok_s": 8.890927470988863,
+     "mask_ms_per_tok": 1.5795829445121652
+    }
+   },
+   {
+    "i": 10,
+    "schema": "product",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "extra description",
+      "bad price: '129.99'",
+      "bad rating: '4.5'"
+     ],
+     "fields": {
+      "name": false,
+      "price": false,
+      "currency": true,
+      "in_stock": true,
+      "rating": false
+     },
+     "field_acc": 0.4,
+     "exact": false,
+     "text": "{\n  \"name\": \"Aurora X2 Wireless Headphones\",\n  \"price\": \"129.99\",\n  \"currency\": \"USD\",\n  \"in_stock\": true,\n  \"rating\": \"4.5\",\n  \"description\": \"The Aurora X2 wireless headphones come in black and are currently in stock.\"\n}",
+     "tokens": 73,
+     "tok_s": 9.730516274919786,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "price": true,
+      "currency": true,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"Aurora X2 wireless headphones\", \"price\": 129.99, \"currency\": \"USD\", \"in_stock\": true, \"rating\": 4.5}",
+     "tokens": 45,
+     "tok_s": 8.561214730789429,
+     "mask_ms_per_tok": 4.443345422259881
+    }
+   },
+   {
+    "i": 11,
+    "schema": "product",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "price": true,
+      "currency": true,
+      "in_stock": false,
+      "rating": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"name\": \"TrailRunner 3 hiking boots (EUR 89.50)\",\n  \"price\": 89.50,\n  \"currency\": \"EUR\",\n  \"in_stock\": true,\n  \"rating\": 4.1\n}",
+     "tokens": 60,
+     "tok_s": 9.511235795394674,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "price": true,
+      "currency": false,
+      "in_stock": false,
+      "rating": true
+     },
+     "field_acc": 0.4,
+     "exact": false,
+     "text": "{\"name\": \"TrailRunner 3 hiking boots (EUR 89.50)\", \"price\": 89.50, \"currency\": \"USD\", \"in_stock\": true, \"rating\": 4.1}",
+     "tokens": 53,
+     "tok_s": 9.096268976128593,
+     "mask_ms_per_tok": 2.526363849020132
+    }
+   },
+   {
+    "i": 12,
+    "schema": "product",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad price: '249'"
+     ],
+     "fields": {
+      "name": false,
+      "price": false,
+      "currency": false,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 0.4,
+     "exact": false,
+     "text": "{\n  \"name\": \"Brew Master espresso machine\",\n  \"price\": \"249\",\n  \"currency\": \"USD\",\n  \"in_stock\": true,\n  \"rating\": 3.8\n}",
+     "tokens": 47,
+     "tok_s": 9.04253546674883,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "price": true,
+      "currency": false,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\"name\": \"Brew Master espresso machine\", \"price\": 249, \"currency\": \"USD\", \"in_stock\": true, \"rating\": 3.8}",
+     "tokens": 41,
+     "tok_s": 9.108116595137831,
+     "mask_ms_per_tok": 1.3735481464142894
+    }
+   },
+   {
+    "i": 13,
+    "schema": "product",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad price: '18999'"
+     ],
+     "fields": {
+      "name": false,
+      "price": false,
+      "currency": true,
+      "in_stock": false,
+      "rating": true
+     },
+     "field_acc": 0.4,
+     "exact": false,
+     "text": "{\n  \"name\": \"Pixel Pad 11 tablet\",\n  \"price\": \"18999\",\n  \"currency\": \"INR\",\n  \"in_stock\": true,\n  \"rating\": 4.3\n}",
+     "tokens": 51,
+     "tok_s": 9.838576480953698,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "price": true,
+      "currency": true,
+      "in_stock": false,
+      "rating": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\"name\": \"Pixel Pad 11 tablet\", \"price\": 18999, \"currency\": \"INR\", \"in_stock\": true, \"rating\": 4.3}",
+     "tokens": 45,
+     "tok_s": 9.240245890483674,
+     "mask_ms_per_tok": 1.614640422202582
+    }
+   },
+   {
+    "i": 14,
+    "schema": "product",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "price": true,
+      "currency": true,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"name\": \"ErgoChair Pro\",\n  \"price\": 399,\n  \"currency\": \"USD\",\n  \"in_stock\": true,\n  \"rating\": 4.7\n}",
+     "tokens": 46,
+     "tok_s": 9.556691938147228,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "price": true,
+      "currency": true,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"name\": \"ErgoChair Pro\", \"price\": 399, \"currency\": \"USD\", \"in_stock\": true, \"rating\": 4.7}",
+     "tokens": 40,
+     "tok_s": 8.801416008069175,
+     "mask_ms_per_tok": 1.230172524981299
+    }
+   },
+   {
+    "i": 15,
+    "schema": "product",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad price: '€34.99'"
+     ],
+     "fields": {
+      "name": false,
+      "price": false,
+      "currency": false,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 0.4,
+     "exact": false,
+     "text": "{\n  \"name\": \"Nimbus smart lamp\",\n  \"price\": \"€34.99\",\n  \"currency\": \"USD\",\n  \"in_stock\": true,\n  \"rating\": 3.9\n}",
+     "tokens": 49,
+     "tok_s": 9.673613527287586,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "price": true,
+      "currency": false,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\"name\": \"Nimbus smart lamp\", \"price\": 34.99, \"currency\": \"USD\", \"in_stock\": true, \"rating\": 3.9}",
+     "tokens": 42,
+     "tok_s": 10.164272730042477,
+     "mask_ms_per_tok": 1.0703190476176263
+    }
+   },
+   {
+    "i": 16,
+    "schema": "product",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad price: '45'",
+      "bad rating: '4.0'"
+     ],
+     "fields": {
+      "name": true,
+      "price": false,
+      "currency": true,
+      "in_stock": false,
+      "rating": false
+     },
+     "field_acc": 0.4,
+     "exact": false,
+     "text": "{\n  \"name\": \"SolarCharge 20000\",\n  \"price\": \"45\",\n  \"currency\": \"GBP\",\n  \"in_stock\": true,\n  \"rating\": \"4.0\"\n}",
+     "tokens": 51,
+     "tok_s": 10.258324064614673,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "price": true,
+      "currency": true,
+      "in_stock": false,
+      "rating": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"SolarCharge 20000\", \"price\": 45, \"currency\": \"GBP\", \"in_stock\": true, \"rating\": 4.0}",
+     "tokens": 44,
+     "tok_s": 8.510585035108656,
+     "mask_ms_per_tok": 1.9871259772799021
+    }
+   },
+   {
+    "i": 17,
+    "schema": "product",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad price: '₹1499'"
+     ],
+     "fields": {
+      "name": false,
+      "price": false,
+      "currency": true,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"name\": \"KettleOne Electric Kettle\",\n  \"price\": \"₹1499\",\n  \"currency\": \"INR\",\n  \"in_stock\": true,\n  \"rating\": 4.2\n}",
+     "tokens": 52,
+     "tok_s": 8.461910278126444,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "price": true,
+      "currency": false,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\"name\": \"KettleOne Electric Kettle\", \"price\": 1499, \"currency\": \"USD\", \"in_stock\": true, \"rating\": 4.2}",
+     "tokens": 43,
+     "tok_s": 8.629974538893643,
+     "mask_ms_per_tok": 1.7277714651373932
+    }
+   },
+   {
+    "i": 18,
+    "schema": "product",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "extra reviews",
+      "bad price: '59'"
+     ],
+     "fields": {
+      "name": false,
+      "price": false,
+      "currency": true,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"name\": \"StreamCam HD webcam\",\n  \"price\": \"59\",\n  \"currency\": \"USD\",\n  \"in_stock\": true,\n  \"rating\": 4.4,\n  \"reviews\": [\n    {\n      \"review_text\": \"Great quality, great price!\",\n      \"rating\": \"4.4\"\n    }\n  ]\n}",
+     "tokens": 80,
+     "tok_s": 9.028318127162965,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "price": true,
+      "currency": true,
+      "in_stock": true,
+      "rating": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"StreamCam HD webcam\", \"price\": 59, \"currency\": \"USD\", \"in_stock\": true, \"rating\": 4.4}",
+     "tokens": 39,
+     "tok_s": 9.280567373644946,
+     "mask_ms_per_tok": 1.2045550256982842
+    }
+   },
+   {
+    "i": 19,
+    "schema": "product",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad price: '75'",
+      "bad rating: '4.6'"
+     ],
+     "fields": {
+      "name": false,
+      "price": false,
+      "currency": true,
+      "in_stock": false,
+      "rating": false
+     },
+     "field_acc": 0.2,
+     "exact": false,
+     "text": "{\n  \"name\": \"Voyager Backpack\",\n  \"price\": \"75\",\n  \"currency\": \"EUR\",\n  \"in_stock\": true,\n  \"rating\": \"4.6\"\n}",
+     "tokens": 47,
+     "tok_s": 9.018490960860515,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "price": true,
+      "currency": false,
+      "in_stock": false,
+      "rating": true
+     },
+     "field_acc": 0.4,
+     "exact": false,
+     "text": "{\"name\": \"Voyager Backpack\", \"price\": 75, \"currency\": \"USD\", \"in_stock\": true, \"rating\": 4.6}",
+     "tokens": 39,
+     "tok_s": 8.80200039786001,
+     "mask_ms_per_tok": 1.3918180256134804
+    }
+   },
+   {
+    "i": 20,
+    "schema": "contact",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"name\": \"Priya Nair\",\n  \"company\": \"Orbit Labs\",\n  \"email\": \"priya.nair@orbitlabs.io\",\n  \"phone\": \"+91 98450 12345\",\n  \"role\": \"Lead Engineer\"\n}",
+     "tokens": 68,
+     "tok_s": 9.127655913404391,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"name\": \"Priya Nair\", \"company\": \"Orbit Labs\", \"email\": \"priya.nair@orbitlabs.io\", \"phone\": \"+91 98450 12345\", \"role\": \"Lead Engineer\"}",
+     "tokens": 61,
+     "tok_s": 8.520776243145757,
+     "mask_ms_per_tok": 13.323239868836414
+    }
+   },
+   {
+    "i": 21,
+    "schema": "contact",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"name\": \"Sam Okafor\",\n  \"company\": \"Greenleaf Ltd\",\n  \"email\": \"sam@greenleaf.co.uk\",\n  \"phone\": \"020 7946 0991\",\n  \"role\": \"Head of Sales\"\n}",
+     "tokens": 64,
+     "tok_s": 10.046316785433534,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"name\": \"Sam Okafor\", \"company\": \"Greenleaf Ltd\", \"email\": \"sam@greenleaf.co.uk\", \"phone\": \"020 7946 0991\", \"role\": \"Head of Sales\"}",
+     "tokens": 57,
+     "tok_s": 9.565469321104441,
+     "mask_ms_per_tok": 5.166797684212629
+    }
+   },
+   {
+    "i": 22,
+    "schema": "contact",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\n  \"name\": \"Dr. Elena Rossi\",\n  \"company\": \"Vela Robotics\",\n  \"email\": \"elena.rossi@velarobotics.com\",\n  \"phone\": \"+39 06 1234 5678\",\n  \"role\": \"Research Director\"\n}",
+     "tokens": 71,
+     "tok_s": 9.579731038623999,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"Dr. Elena Rossi\", \"company\": \"Vela Robotics\", \"email\": \"elena.rossi@velarobotics.com\", \"phone\": \"+39 06 1234 5678\", \"role\": \"Research Director\"}",
+     "tokens": 64,
+     "tok_s": 8.8184413409145,
+     "mask_ms_per_tok": 6.329598624972732
+    }
+   },
+   {
+    "i": 23,
+    "schema": "contact",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"name\": \"Arjun Mehta\",\n  \"company\": \"Kite AI\",\n  \"email\": \"arjun@kite.ai\",\n  \"phone\": \"+1 415 555 0142\",\n  \"role\": \"CTO\"\n}",
+     "tokens": 64,
+     "tok_s": 9.289951865115833,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"name\": \"Arjun Mehta\", \"company\": \"Kite AI\", \"email\": \"arjun@kite.ai\", \"phone\": \"+1 415 555 0142\", \"role\": \"CTO\"}",
+     "tokens": 57,
+     "tok_s": 8.656265871035783,
+     "mask_ms_per_tok": 5.763622894735084
+    }
+   },
+   {
+    "i": 24,
+    "schema": "contact",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"name\": \"Mia Chen\",\n  \"company\": \"Lumen Studio\",\n  \"email\": \"mia.chen@lumen.studio\",\n  \"phone\": \"+61 2 9876 5432\",\n  \"role\": \"Product Designer\"\n}",
+     "tokens": 65,
+     "tok_s": 9.2805569184882,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"name\": \"Mia Chen\", \"company\": \"Lumen Studio\", \"email\": \"mia.chen@lumen.studio\", \"phone\": \"+61 2 9876 5432\", \"role\": \"Product Designer\"}",
+     "tokens": 58,
+     "tok_s": 9.137367088626144,
+     "mask_ms_per_tok": 5.539332569014732
+    }
+   },
+   {
+    "i": 25,
+    "schema": "contact",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": false,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\n  \"name\": \"Omar Haddad\",\n  \"company\": \"Sandline Group\",\n  \"email\": \"o Omar Haddad at sandline.ae\",\n  \"phone\": \"+971 4 555 0199\",\n  \"role\": \"Business Development Manager\"\n}",
+     "tokens": 68,
+     "tok_s": 10.023485446503265,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": false,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"Omar Haddad\", \"company\": \"Sandline Group\", \"email\": \"o Omar Haddad@sandline.ae\", \"phone\": \"+97145550199\", \"role\": \"Business Development Manager\"}",
+     "tokens": 58,
+     "tok_s": 9.17654925117874,
+     "mask_ms_per_tok": 5.335197568981663
+    }
+   },
+   {
+    "i": 26,
+    "schema": "contact",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"name\": \"Lukas Becker\",\n  \"company\": \"Nordwerk GmbH\",\n  \"email\": \"l.becker@nordwerk.de\",\n  \"phone\": \"+49 30 901820\",\n  \"role\": \"Software Architect\"\n}",
+     "tokens": 69,
+     "tok_s": 9.842108618641847,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"name\": \"Lukas Becker\", \"company\": \"Nordwerk GmbH\", \"email\": \"l.becker@nordwerk.de\", \"phone\": \"+49 30 901820\", \"role\": \"Software Architect\"}",
+     "tokens": 62,
+     "tok_s": 9.3883454507206,
+     "mask_ms_per_tok": 5.991064193538829
+    }
+   },
+   {
+    "i": 27,
+    "schema": "contact",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"name\": \"Aisha Bello\",\n  \"company\": \"OpenFrame\",\n  \"email\": \"aisha@openframe.org\",\n  \"phone\": \"0803 555 0101\",\n  \"role\": \"Community Manager\"\n}",
+     "tokens": 61,
+     "tok_s": 9.585209946884467,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"name\": \"Aisha Bello\", \"company\": \"OpenFrame\", \"email\": \"aisha@openframe.org\", \"phone\": \"0803 555 0101\", \"role\": \"Community Manager\"}",
+     "tokens": 54,
+     "tok_s": 8.98405924677635,
+     "mask_ms_per_tok": 5.692706907430639
+    }
+   },
+   {
+    "i": 28,
+    "schema": "contact",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "missing role"
+     ],
+     "fields": {
+      "name": true,
+      "company": false,
+      "email": true,
+      "phone": true,
+      "role": false
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"name\": \"Tom Wright\",\n  \"company\": \"Wright & Co.\",\n  \"email\": \"tom@wrightco.com\",\n  \"phone\": \"07700 900123\"\n}",
+     "tokens": 51,
+     "tok_s": 9.924824083315357,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": false,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"Tom Wright\", \"company\": \"Wright & Co.\", \"email\": \"tom@wrightco.com\", \"phone\": \"07700 900123\", \"role\": \"Founder\"}",
+     "tokens": 52,
+     "tok_s": 9.555006606379107,
+     "mask_ms_per_tok": 4.749340788460079
+    }
+   },
+   {
+    "i": 29,
+    "schema": "contact",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"name\": \"Hana Sato\",\n  \"company\": \"Kumo Cloud\",\n  \"email\": \"hana.sato@kumo.cloud\",\n  \"phone\": \"+81312345678\",\n  \"role\": \"Account Manager\"\n}",
+     "tokens": 64,
+     "tok_s": 10.176725615791819,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "company": true,
+      "email": true,
+      "phone": true,
+      "role": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"name\": \"Hana Sato\", \"company\": \"Kumo Cloud\", \"email\": \"hana.sato@kumo.cloud\", \"phone\": \"+81312345678\", \"role\": \"Account Manager\"}",
+     "tokens": 57,
+     "tok_s": 9.166473701942087,
+     "mask_ms_per_tok": 5.157132350887607
+    }
+   },
+   {
+    "i": 30,
+    "schema": "event",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad date: '12 December 2026'"
+     ],
+     "fields": {
+      "name": true,
+      "date": false,
+      "city": true,
+      "free": true,
+      "capacity": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\n  \"name\": \"Robotics Meetup\",\n  \"date\": \"12 December 2026\",\n  \"city\": \"Bengaluru\",\n  \"free\": true,\n  \"capacity\": 80\n}",
+     "tokens": 50,
+     "tok_s": 10.102890504056028,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "date": false,
+      "city": true,
+      "free": true,
+      "capacity": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"Robotics Meetup\", \"date\": \"1202-12-06\", \"city\": \"Bengaluru\", \"free\": true, \"capacity\": 80}",
+     "tokens": 46,
+     "tok_s": 9.582835225543878,
+     "mask_ms_per_tok": 6.457745195634941
+    }
+   },
+   {
+    "i": 31,
+    "schema": "event",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad date: '3 March 2027'"
+     ],
+     "fields": {
+      "name": true,
+      "date": false,
+      "city": true,
+      "free": false,
+      "capacity": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"name\": \"PyData London\",\n  \"date\": \"3 March 2027\",\n  \"city\": \"London\",\n  \"free\": true,\n  \"capacity\": 600\n}",
+     "tokens": 46,
+     "tok_s": 9.731964400777757,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "date": true,
+      "city": true,
+      "free": false,
+      "capacity": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"PyData London\", \"date\": \"2027-03-03\", \"city\": \"London\", \"free\": true, \"capacity\": 600}",
+     "tokens": 43,
+     "tok_s": 9.656514186051927,
+     "mask_ms_per_tok": 1.225701046498512
+    }
+   },
+   {
+    "i": 32,
+    "schema": "event",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "date": true,
+      "city": true,
+      "free": true,
+      "capacity": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"name\": \"AI Safety Workshop\",\n  \"date\": \"2027-01-20\",\n  \"city\": \"Berlin\",\n  \"free\": true,\n  \"capacity\": 40\n}",
+     "tokens": 49,
+     "tok_s": 10.42568488187286,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "date": true,
+      "city": true,
+      "free": true,
+      "capacity": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"name\": \"AI Safety Workshop\", \"date\": \"2027-01-20\", \"city\": \"Berlin\", \"free\": true, \"capacity\": 40}",
+     "tokens": 43,
+     "tok_s": 10.237805062135978,
+     "mask_ms_per_tok": 1.313696418608658
+    }
+   },
+   {
+    "i": 33,
+    "schema": "event",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad date: '5th of February 2027'"
+     ],
+     "fields": {
+      "name": false,
+      "date": false,
+      "city": true,
+      "free": false,
+      "capacity": true
+     },
+     "field_acc": 0.4,
+     "exact": false,
+     "text": "{\n  \"name\": \"Hackathon: Build with LLMs - Dubai\",\n  \"date\": \"5th of February 2027\",\n  \"city\": \"Dubai\",\n  \"free\": true,\n  \"capacity\": 150\n}",
+     "tokens": 57,
+     "tok_s": 10.06027932994554,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "date": true,
+      "city": true,
+      "free": false,
+      "capacity": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\"name\": \"Hackathon: Build with LLMs\", \"date\": \"2027-02-05\", \"city\": \"Dubai\", \"free\": true, \"capacity\": 150}",
+     "tokens": 50,
+     "tok_s": 9.125935533235038,
+     "mask_ms_per_tok": 2.32248076002179
+    }
+   },
+   {
+    "i": 34,
+    "schema": "event",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad date: '18/04/2027'"
+     ],
+     "fields": {
+      "name": true,
+      "date": false,
+      "city": true,
+      "free": true,
+      "capacity": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\n  \"name\": \"Sydney Embedded Systems Day\",\n  \"date\": \"18/04/2027\",\n  \"city\": \"Sydney\",\n  \"free\": true,\n  \"capacity\": 200\n}",
+     "tokens": 55,
+     "tok_s": 9.343024667545343,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "date": false,
+      "city": true,
+      "free": true,
+      "capacity": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"Sydney Embedded Systems Day\", \"date\": \"1844-04-18\", \"city\": \"Sydney\", \"free\": true, \"capacity\": 200}",
+     "tokens": 49,
+     "tok_s": 8.889627091585632,
+     "mask_ms_per_tok": 3.3248982448992823
+    }
+   },
+   {
+    "i": 35,
+    "schema": "event",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad date: '9 May 2027'"
+     ],
+     "fields": {
+      "name": true,
+      "date": false,
+      "city": true,
+      "free": false,
+      "capacity": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"name\": \"Munich Computer Vision Summit\",\n  \"date\": \"9 May 2027\",\n  \"city\": \"Munich\",\n  \"free\": true,\n  \"capacity\": 350\n}",
+     "tokens": 51,
+     "tok_s": 9.417176636295313,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "date": true,
+      "city": true,
+      "free": false,
+      "capacity": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"Munich Computer Vision Summit\", \"date\": \"2027-05-09\", \"city\": \"Munich\", \"free\": true, \"capacity\": 350}",
+     "tokens": 48,
+     "tok_s": 9.599898550191927,
+     "mask_ms_per_tok": 2.3006278333923547
+    }
+   },
+   {
+    "i": 36,
+    "schema": "event",
+    "free": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "date": true,
+      "city": true,
+      "free": true,
+      "capacity": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\n  \"name\": \"Open Source Night\",\n  \"date\": \"2026-11-28\",\n  \"city\": \"Pune\",\n  \"free\": true,\n  \"capacity\": 60\n}",
+     "tokens": 49,
+     "tok_s": 10.090210480715642,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "date": true,
+      "city": true,
+      "free": true,
+      "capacity": true
+     },
+     "field_acc": 1.0,
+     "exact": true,
+     "text": "{\"name\": \"Open Source Night\", \"date\": \"2026-11-28\", \"city\": \"Pune\", \"free\": true, \"capacity\": 60}",
+     "tokens": 43,
+     "tok_s": 9.40296431336493,
+     "mask_ms_per_tok": 1.5711031860836409
+    }
+   },
+   {
+    "i": 37,
+    "schema": "event",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad date: 'June 14, 2027'"
+     ],
+     "fields": {
+      "name": true,
+      "date": false,
+      "city": true,
+      "free": false,
+      "capacity": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"name\": \"Toronto MLOps Conference\",\n  \"date\": \"June 14, 2027\",\n  \"city\": \"Toronto\",\n  \"free\": true,\n  \"capacity\": 1000\n}",
+     "tokens": 54,
+     "tok_s": 9.5500527487435,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "date": true,
+      "city": true,
+      "free": false,
+      "capacity": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"Toronto MLOps Conference\", \"date\": \"2027-06-14\", \"city\": \"Toronto\", \"free\": true, \"capacity\": 1000}",
+     "tokens": 48,
+     "tok_s": 10.281548722125232,
+     "mask_ms_per_tok": 1.563433229146464
+    }
+   },
+   {
+    "i": 38,
+    "schema": "event",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad date: '2 April 2027'"
+     ],
+     "fields": {
+      "name": false,
+      "date": false,
+      "city": true,
+      "free": true,
+      "capacity": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"name\": \"Auckland Women in Tech\",\n  \"date\": \"2 April 2027\",\n  \"city\": \"Auckland\",\n  \"free\": true,\n  \"capacity\": 120\n}",
+     "tokens": 49,
+     "tok_s": 9.609885309485474,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": false,
+      "date": true,
+      "city": true,
+      "free": true,
+      "capacity": true
+     },
+     "field_acc": 0.8,
+     "exact": false,
+     "text": "{\"name\": \"Auckland Women in Tech\", \"date\": \"2027-04-02\", \"city\": \"Auckland\", \"free\": true, \"capacity\": 120}",
+     "tokens": 46,
+     "tok_s": 9.282264863198595,
+     "mask_ms_per_tok": 2.057742565185712
+    }
+   },
+   {
+    "i": 39,
+    "schema": "event",
+    "free": {
+     "parsed": true,
+     "schema_valid": false,
+     "errors": [
+      "bad date: '21 September 2027'"
+     ],
+     "fields": {
+      "name": true,
+      "date": false,
+      "city": true,
+      "free": false,
+      "capacity": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\n  \"name\": \"New York Agents Summit\",\n  \"date\": \"21 September 2027\",\n  \"city\": \"New York\",\n  \"free\": true,\n  \"capacity\": 800\n}",
+     "tokens": 49,
+     "tok_s": 9.341731551778233,
+     "mask_ms_per_tok": 0.0
+    },
+    "bounded": {
+     "parsed": true,
+     "schema_valid": true,
+     "errors": [],
+     "fields": {
+      "name": true,
+      "date": false,
+      "city": true,
+      "free": false,
+      "capacity": true
+     },
+     "field_acc": 0.6,
+     "exact": false,
+     "text": "{\"name\": \"New York Agents Summit\", \"date\": \"2199-09-20\", \"city\": \"New York\", \"free\": true, \"capacity\": 800}",
+     "tokens": 45,
+     "tok_s": 9.292084091217598,
+     "mask_ms_per_tok": 1.691181511109284
+    }
+   }
+  ],
+  "trie_tokens": 48835
+ }
+}

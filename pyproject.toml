@@ -1,6 +1,6 @@
 [project]
 name = "json-guard-decoding"
-version = "0.2.0"
+version = "0.3.0"
 description = "Schema-constrained JSON generation from scratch for small LLMs, and the failure modes nobody mentions"
 requires-python = ">=3.10"
 dependencies = ["torch", "transformers>=4.45"]

@@ -20,6 +20,7 @@ class VocabTrie:
     def __init__(self, tokenizer):
         self.root: dict = {}
         self.n = 0
+        self.strings: dict[int, str] = {}
         special = set(tokenizer.all_special_ids)
         for tid in range(len(tokenizer)):
             if tid in special:
@@ -31,7 +32,17 @@ class VocabTrie:
             for ch in s:
                 node = node.setdefault(ch, {})
             node.setdefault(None, []).append(tid)
+            self.strings[tid] = s
             self.n += 1
+
+    def copyable(self, source: str) -> set[int]:
+        """Tokens whose text (up to a closing quote) occurs verbatim in the source: candidates for copying."""
+        out = set()
+        for tid, s in self.strings.items():
+            core = s.split('"', 1)[0]
+            if len(core.strip()) >= 1 and core in source:
+                out.add(tid)
+        return out
 
 
 @dataclass
@@ -71,8 +82,15 @@ class GenResult:
     mask_ms: float = 0.0
 
 
+VALUE_STATES = ("str", "int", "num")
+
+
 @torch.inference_mode()
-def generate(model, tok, prompt_ids: list[int], max_new: int = 100, guide: Guide | None = None) -> GenResult:
+def generate(model, tok, prompt_ids: list[int], max_new: int = 100, guide: Guide | None = None,
+             copy_from: str | None = None, copy_bonus: float = 3.0) -> GenResult:
+    """Greedy decoding, optionally masked by `guide`. With copy_from, tokens found verbatim in that text get a
+    logit bonus while the model is writing a string/number value: extraction should copy, not invent."""
+    copy_ids = torch.tensor(sorted(guide.trie.copyable(copy_from))) if (guide and copy_from) else None
     cache, ids = DynamicCache(), list(prompt_ids)
     state = guide.automaton.start() if guide else None
     out_ids: list[int] = []
@@ -89,6 +107,9 @@ def generate(model, tok, prompt_ids: list[int], max_new: int = 100, guide: Guide
             if not allow:
                 break  # dead end: cannot happen for this automaton, but never loop forever
             idx = torch.tensor(list(allow.keys()))
+            if copy_ids is not None and state[0] in VALUE_STATES:
+                logits = logits.clone()
+                logits[copy_ids] += copy_bonus
             t = int(idx[logits[idx].argmax()])
             state = allow[t]
             mask_s += time.perf_counter() - tm
