@@ -1,0 +1,12 @@
+[project]
+name = "json-guard-decoding"
+version = "0.1.0"
+description = "Schema-constrained JSON generation from scratch for small LLMs, and the failure modes nobody mentions"
+requires-python = ">=3.10"
+dependencies = ["torch", "transformers>=4.45"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "matplotlib"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
