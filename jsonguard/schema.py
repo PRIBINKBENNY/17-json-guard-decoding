@@ -21,6 +21,7 @@ SCHEMAS: dict[str, dict] = {
     "event": {"name": "string", "date": "date", "city": "string", "free": "boolean", "capacity": "integer"},
 }
 
+DIGITS = frozenset("0123456789")  # str.isdigit() also accepts "²", "٣" ... which JSON does not
 _DATE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
 
 
@@ -68,13 +69,34 @@ def parse_loose(text: str):
 #   ("done",)                  the closing brace has been emitted
 
 
+def _date_digit_ok(pos: int, prev: str, ch: str) -> bool:
+    """pos indexes '"YYYY-MM-DD"'; prev holds the digits typed so far (year+month+day)."""
+    d = int(ch)
+    if pos == 1:
+        return ch in "12"  # years 1000-2999
+    if pos in (2, 3, 4):
+        return True
+    if pos == 6:
+        return ch in "01"
+    if pos == 7:
+        return (prev[-1] == "0" and d >= 1) or (prev[-1] == "1" and d <= 2)
+    if pos == 9:
+        return ch in "0123"
+    if pos == 10:
+        return (prev[-1] == "0" and d >= 1) or prev[-1] in "12" or (prev[-1] == "3" and d <= 1)
+    return True
+
+
 @dataclass(frozen=True)
 class Automaton:
     fields: tuple  # ((name, type), ...)
+    bounded: bool = False  # v0.3: cap digit counts and only allow real calendar dates
+    max_int_digits: int = 7
+    max_frac_digits: int = 2
 
     @classmethod
-    def for_schema(cls, schema: dict) -> "Automaton":
-        return cls(tuple((k, tuple(v) if isinstance(v, list) else v) for k, v in schema.items()))
+    def for_schema(cls, schema: dict, bounded: bool = False) -> "Automaton":
+        return cls(tuple((k, tuple(v) if isinstance(v, list) else v) for k, v in schema.items()), bounded)
 
     def lit(self, i: int) -> str:
         """Fixed text that precedes field i's value; for i == n it's the closing brace."""
@@ -121,22 +143,24 @@ class Automaton:
             return self._after_value(s[1], ch)
         if kind == "esc":
             return ("str", s[1]) if ch in '"\\/bfnrt' else None
+        if kind in ("int", "num") and self.bounded:
+            return self._step_bounded_number(s, ch)
         if kind in ("int", "num"):
             _, i, ph = s
             if ph == 0:
-                return (kind, i, 1) if ch == "-" else (kind, i, 3) if ch == "0" else (kind, i, 2) if ch.isdigit() else None
+                return (kind, i, 1) if ch == "-" else (kind, i, 3) if ch == "0" else (kind, i, 2) if (ch in DIGITS) else None
             if ph == 1:
-                return (kind, i, 3) if ch == "0" else (kind, i, 2) if ch.isdigit() else None
+                return (kind, i, 3) if ch == "0" else (kind, i, 2) if (ch in DIGITS) else None
             if ph in (2, 3):
-                if ph == 2 and ch.isdigit():
+                if ph == 2 and (ch in DIGITS):
                     return (kind, i, 2)
                 if kind == "num" and ch == ".":
                     return (kind, i, 4)
                 return self._after_value(i, ch)
             if ph == 4:
-                return (kind, i, 5) if ch.isdigit() else None
+                return (kind, i, 5) if (ch in DIGITS) else None
             if ph == 5:
-                return (kind, i, 5) if ch.isdigit() else self._after_value(i, ch)
+                return (kind, i, 5) if (ch in DIGITS) else self._after_value(i, ch)
         if kind == "enum":
             _, i, pre = s
             opts = [json.dumps(o) for o in self.fields[i][1]]
@@ -151,16 +175,50 @@ class Automaton:
             nxt = pre + ch
             return ("bool", i, nxt) if "true".startswith(nxt) or "false".startswith(nxt) else None
         if kind == "date":
-            _, i, pos = s
+            _, i, pos = s[:3]
             if pos == 12:
                 return self._after_value(i, ch)
             pattern = '"DDDD-DD-DD"'
             want = pattern[pos]
-            ok = ch.isdigit() if want == "D" else ch == want
-            return ("date", i, pos + 1) if ok else None
+            ok = (ch in DIGITS) if want == "D" else ch == want
+            if ok and self.bounded and want == "D":
+                prev = s[3] if len(s) > 3 else ""
+                ok = _date_digit_ok(pos, prev, ch)
+            if not ok:
+                return None
+            if self.bounded:
+                prev = (s[3] if len(s) > 3 else "") + ch
+                return ("date", i, pos + 1, prev)
+            return ("date", i, pos + 1)
         if kind == "done":
             return None
         raise ValueError(s)
+
+    def _step_bounded_number(self, s, ch):
+        """Like the plain number grammar, but with at most max_int_digits integer and max_frac_digits fraction digits."""
+        kind, i, ph = s[0], s[1], s[2]
+        n = s[3] if len(s) > 3 else 0
+        if ph == 0:
+            if ch == "-":
+                return (kind, i, 1, 0)
+            if ch == "0":
+                return (kind, i, 3, 1)
+            return (kind, i, 2, 1) if (ch in DIGITS) else None
+        if ph == 1:
+            return (kind, i, 3, 1) if ch == "0" else (kind, i, 2, 1) if (ch in DIGITS) else None
+        if ph in (2, 3):
+            if ph == 2 and (ch in DIGITS):
+                return (kind, i, 2, n + 1) if n < self.max_int_digits else None
+            if kind == "num" and ch == ".":
+                return (kind, i, 4, 0)
+            return self._after_value(i, ch)
+        if ph == 4:
+            return (kind, i, 5, 1) if (ch in DIGITS) else None
+        if ph == 5:
+            if (ch in DIGITS):
+                return (kind, i, 5, n + 1) if n < self.max_frac_digits else None
+            return self._after_value(i, ch)
+        return None
 
     def feed(self, s, text: str):
         for ch in text:

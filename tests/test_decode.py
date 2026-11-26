@@ -53,7 +53,20 @@ def test_random_model_still_produces_valid_json():
 import pytest  # noqa: E402
 
 
-@pytest.mark.xfail(reason="v0.1 grammar only checks the date's shape, not that it's a real calendar date", strict=True)
-def test_dates_are_real():
+@pytest.mark.xfail(reason="the naive grammar only checks the date's shape, not that it's a real calendar date", strict=True)
+def test_naive_dates_can_be_fake():
     out = _run("event")
     assert validate(json.loads(out.text), SCHEMAS["event"]) == []
+
+
+def test_bounded_grammar_gives_real_dates_and_finite_numbers():
+    for seed_prompt in range(5):
+        tok = CharTok()
+        for name in ("event", "job", "product"):
+            g = Guide(Automaton.for_schema(SCHEMAS[name], bounded=True), VocabTrie(tok))
+            out = generate(RandomLM(len(tok)), tok, [seed_prompt, 2, 3], max_new=400, guide=g)
+            obj = json.loads(out.text)
+            assert validate(obj, SCHEMAS[name]) == [], out.text
+            for v in obj.values():
+                if isinstance(v, (int, float)) and not isinstance(v, bool):
+                    assert abs(v) < 10 ** 7

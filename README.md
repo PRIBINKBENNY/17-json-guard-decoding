@@ -3,7 +3,7 @@
 **Make a small LLM return JSON that is guaranteed to parse and match your schema, by never letting it pick a token that would
 break the grammar. Built from scratch, measured on real extraction tasks, including the failure modes nobody mentions.**
 
-**Status: v0.1, benchmark + naive constrained decoding.**
+**Status: v0.2, a grammar that can't run away.**
 
 ## How it works
 
@@ -46,3 +46,20 @@ pip install torch transformers pytest
 python -m jsonguard.evaluate free,constrained
 pytest -q
 ```
+
+## v0.2: fix the grammar, not the model
+
+* **Bounded numbers:** at most 7 integer digits and 2 decimals. Once the cap is reached the only legal continuation is to close the
+  value, so the model *has* to stop.
+* **Real dates:** year 1xxx/2xxx, month 01–12, day 01–31, enforced digit by digit.
+* **ASCII digits only.** The first run of v0.2 crashed on `²`: Python's `str.isdigit()` is true for superscripts and other scripts'
+  digits, which are not valid JSON. The naive grammar had the same hole; the automaton now uses an explicit `0-9` set.
+
+| SmolLM2-135M | parses | matches schema | field accuracy | avg tokens |
+|---|---|---|---|---|
+| prompt-only | 70% | 8% | 33.5% | 73 |
+| constrained (naive) | 90% | 82% | 56.0% | 55 |
+| **constrained (bounded)** | **100%** | **100%** | **61.5%** | 50 |
+
+Now the guarantee actually holds: 40/40 outputs parse and validate. The remaining errors are *content*, such as a hallucinated
+email address or the title including the city, which v0.3 goes after.

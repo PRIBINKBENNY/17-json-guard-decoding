@@ -80,6 +80,7 @@ def run(models=None, modes=None, out_name="results.json") -> dict:
         model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32).eval()
         trie = VocabTrie(tok)
         guides = {k: Guide(Automaton.for_schema(s), trie) for k, s in SCHEMAS.items()}
+        guides.update({k + ":bounded": Guide(Automaton.for_schema(s, bounded=True), trie) for k, s in SCHEMAS.items()})
         rows = []
         for i, t in enumerate(tasks):
             ids = prompt_for(tok, t)
@@ -102,6 +103,8 @@ def make_generation(mode, model, tok, ids, task, guides):
         return generate(model, tok, ids)
     if mode == "constrained":
         return generate(model, tok, ids, guide=guides[task["schema"]])
+    if mode == "bounded":
+        return generate(model, tok, ids, guide=guides[task["schema"] + ":bounded"])
     raise ValueError(mode)
 
 
